@@ -18,3 +18,7 @@ toml = "0.8"
 [[bin]]
 name = "encode-bench"
 path = "src/bin/encode_bench.rs"
+
+[[bin]]
+name = "check-dicom-body"
+path = "src/bin/check_dicom_body.rs"
