@@ -1,0 +1,8 @@
+[workspace]
+resolver = "2"
+members = ["core", "app"]
+
+# zed-async-tar 0.5.0-zed pins xattr 0.2.3, which names libc::ENOATTR.
+# That constant is gone on Linux in current libc. This copy maps it to ENODATA.
+[patch.crates-io]
+xattr = { path = "vendor/xattr" }
