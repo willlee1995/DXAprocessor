@@ -1,0 +1,15 @@
+[package]
+name = "dxapdfprocessor"
+version = "0.1.0"
+edition = "2021"
+description = "Native GPUI client for attaching a VFA JPEG to an Orthanc DXA study"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+dxa-core = { path = "../core" }
+gpui = "0.2.2"
+unicode-segmentation = "1"
+
+[build-dependencies]
+embed-resource = "3"

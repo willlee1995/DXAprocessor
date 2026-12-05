@@ -1,0 +1,13 @@
+# Copy this file to config.toml next to dxapdfprocessor.exe,
+# or let the app create one on Save (path is shown in the window).
+# DXA_CONFIG=/path/to/config.toml overrides the location.
+
+base_url = "http://127.0.0.1:8042"
+find_path = "/tools/find"
+create_path = "/orthanc/tools/create-dicom"
+find_username = ""
+find_password = ""
+create_username = ""
+create_password = ""
+# Whole-request timeout, including the JPEG upload.
+timeout_secs = 120
