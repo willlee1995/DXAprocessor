@@ -71,7 +71,7 @@ Deleting the `json_string_content(parent)` bail in `create_dicom_body` makes the
 | `native/core/src/encode.rs` | `jpeg_bytes_to_data_url`, `create_dicom_body`, `json_string_content` |
 | `native/core/src/bin/check_dicom_body.rs` | the checker |
 
-Sync commit: `UNSET`
+Sync commit: `ac8f267c477b50d12886f15330122f63eac43b0c`
 
 Move the sync commit forward only after you confirm that this skill still describes the code at the new commit. A change to `encode.rs` after the sync commit means this check needs another look.
 
