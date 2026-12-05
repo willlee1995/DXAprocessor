@@ -8,8 +8,7 @@ publish = false
 
 [dependencies]
 dxa-core = { path = "../core" }
+# gpui's default `windows-manifest` feature already embeds RT_MANIFEST id 1
+# (PerMonitorV2). A second manifest fails the Windows link with CVT1100.
 gpui = "0.2.2"
 unicode-segmentation = "1"
-
-[build-dependencies]
-embed-resource = "3"

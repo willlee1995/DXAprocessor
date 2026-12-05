@@ -1460,7 +1460,6 @@ name = "dxapdfprocessor"
 version = "0.1.0"
 dependencies = [
  "dxa-core",
- "embed-resource",
  "gpui",
  "unicode-segmentation",
 ]
