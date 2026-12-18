@@ -262,8 +262,12 @@ impl Workspace {
         let active = self.study_window == window;
         div()
             .id(id)
-            .px_2()
-            .py(px(4.))
+            .h(px(CONTROL_H))
+            .px_3()
+            .flex()
+            .items_center()
+            .justify_center()
+            .flex_shrink_0()
             .rounded_md()
             .cursor_pointer()
             .bg(if active { rgb(0x2563eb) } else { rgb(0x27272a) })
@@ -309,8 +313,12 @@ impl Render for Workspace {
                     .child(div().text_xl().child("DXA VFA Attach"))
                     .child(
                         div()
+                            .w_full()
                             .text_xs()
                             .text_color(rgb(0xa1a1aa))
+                            .whitespace_nowrap()
+                            .overflow_hidden()
+                            .text_ellipsis()
                             .child(format!("Config {}", self.config_path)),
                     ),
             )
@@ -318,22 +326,30 @@ impl Render for Workspace {
             .child(
                 div()
                     .flex()
-                    .gap(px(8.))
-                    .child(labeled("Find path", self.find_path.clone()))
-                    .child(labeled("Create DICOM path", self.create_path.clone())),
+                    .w_full()
+                    .gap(px(12.))
+                    .items_end()
+                    .child(column(labeled("Find path", self.find_path.clone())))
+                    .child(column(labeled(
+                        "Create DICOM path",
+                        self.create_path.clone(),
+                    ))),
             )
             .child(
                 div()
                     .flex()
-                    .gap(px(8.))
-                    .child(labeled("Find user", self.find_user.clone()))
-                    .child(labeled("Find password", self.find_pass.clone()))
-                    .child(labeled("Create user", self.create_user.clone()))
-                    .child(labeled("Create password", self.create_pass.clone())),
+                    .w_full()
+                    .gap(px(12.))
+                    .items_end()
+                    .child(column(labeled("Find user", self.find_user.clone())))
+                    .child(column(labeled("Find password", self.find_pass.clone())))
+                    .child(column(labeled("Create user", self.create_user.clone())))
+                    .child(column(labeled("Create password", self.create_pass.clone()))),
             )
             .child(
                 div()
                     .flex()
+                    .w_full()
                     .gap(px(8.))
                     .items_center()
                     .child(self.choice("range-today", StudyWindow::Today, cx))
@@ -341,6 +357,7 @@ impl Render for Workspace {
                     .child(self.choice("range-14", StudyWindow::LastDays(14), cx))
                     .child(self.choice("range-60", StudyWindow::LastDays(60), cx))
                     .child(self.choice("range-all", StudyWindow::All, cx))
+                    .child(div().flex_1())
                     .child(button("load", "Load studies", cx, |this, cx| {
                         this.refresh(cx)
                     }))
@@ -380,18 +397,23 @@ impl Render for Workspace {
                                         rows.push(
                                             div()
                                                 .id(SharedString::from(id))
-                                                .h(px(28.))
-                                                .px_2()
+                                                .h(px(CONTROL_H))
+                                                .w_full()
+                                                .px(px(8.))
                                                 .flex()
                                                 .items_center()
                                                 .cursor_pointer()
+                                                .overflow_hidden()
                                                 .whitespace_nowrap()
+                                                .text_ellipsis()
                                                 .bg(if selected {
                                                     rgb(0x1d4ed8)
                                                 } else {
                                                     rgb(0x18181b)
                                                 })
-                                                .hover(|style| style.bg(rgb(0x27272a)))
+                                                .when(!selected, |row| {
+                                                    row.hover(|style| style.bg(rgb(0x27272a)))
+                                                })
                                                 .on_click(cx.listener(
                                                     move |this, _: &ClickEvent, _, cx| {
                                                         this.selected_id = Some(clicked.clone());
@@ -418,13 +440,28 @@ impl Render for Workspace {
             .child(
                 div()
                     .flex()
-                    .gap(px(8.))
-                    .items_center()
-                    .child(labeled("VFA JPEG", self.jpg_path.clone()))
-                    .child(button("browse", "Browse", cx, |this, cx| this.browse(cx)))
-                    .child(button("attach", "Attach JPEG", cx, |this, cx| {
-                        this.attach(cx)
-                    })),
+                    .flex_col()
+                    .w_full()
+                    .gap(px(4.))
+                    .child(field_label("VFA JPEG"))
+                    .child(
+                        div()
+                            .flex()
+                            .w_full()
+                            .gap(px(8.))
+                            .items_center()
+                            .child(
+                                div()
+                                    .flex_1()
+                                    .min_w(px(0.))
+                                    .overflow_hidden()
+                                    .child(self.jpg_path.clone()),
+                            )
+                            .child(button("browse", "Browse", cx, |this, cx| this.browse(cx)))
+                            .child(button("attach", "Attach JPEG", cx, |this, cx| {
+                                this.attach(cx)
+                            })),
+                    ),
             )
             .child(
                 div()
@@ -450,13 +487,30 @@ fn value(input: &Entity<TextInput>, cx: &gpui::App) -> String {
     input.read(cx).content().trim().to_string()
 }
 
+const CONTROL_H: f32 = 32.;
+
+fn field_label(title: &'static str) -> impl IntoElement {
+    div()
+        .h(px(16.))
+        .text_xs()
+        .text_color(rgb(0xa1a1aa))
+        .whitespace_nowrap()
+        .overflow_hidden()
+        .text_ellipsis()
+        .child(title)
+}
+
+fn column(child: impl IntoElement) -> impl IntoElement {
+    div().flex_1().min_w(px(0.)).overflow_hidden().child(child)
+}
+
 fn labeled(title: &'static str, field: Entity<TextInput>) -> impl IntoElement {
     div()
         .flex()
         .flex_col()
-        .flex_1()
+        .w_full()
         .gap(px(4.))
-        .child(div().text_xs().text_color(rgb(0xa1a1aa)).child(title))
+        .child(field_label(title))
         .child(field)
 }
 
@@ -468,8 +522,12 @@ fn button(
 ) -> impl IntoElement {
     div()
         .id(id)
+        .h(px(CONTROL_H))
         .px_3()
-        .py(px(6.))
+        .flex()
+        .items_center()
+        .justify_center()
+        .flex_shrink_0()
         .rounded_md()
         .cursor_pointer()
         .bg(rgb(0x2563eb))
